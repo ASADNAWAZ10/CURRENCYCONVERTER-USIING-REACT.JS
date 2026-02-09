@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./CurrencyConverter.css";
+import { SyncLoader } from "react-spinners";
 
 const CurrrencyConverter = () => {
   const [currenies, setcurrenies] = useState([]);
@@ -7,6 +8,7 @@ const CurrrencyConverter = () => {
   const [Tocurrency, setTocurrency] = useState();
   const [amount, setamount] = useState();
   const [result, setresult] = useState();
+  const [laoder, setloader] = useState(false)
 
   useEffect(() => {
     const getcurrenies = async () => {
@@ -30,14 +32,16 @@ const CurrrencyConverter = () => {
   };
 
   const converterCurrency = async () => {
+    setloader(true)
     const res = await fetch(
       `https://api.frankfurter.dev/v1/latest?amount${amount}=${fromcurrency}&symbols=${Tocurrency}`
     );
     const data = await res.json();
     console.log(data.rates[Tocurrency]);
     setresult("converted amount :" + data.rates[Tocurrency] + "" + Tocurrency);
-
+    setloader(false)
     console.log(result);
+    
   };
 
   const totalamount = (e) => {
@@ -87,7 +91,9 @@ const CurrrencyConverter = () => {
         <button onClick={converterCurrency}>Converter</button>
       </div>
 
-      <p>{result}</p>
+          {laoder? <SyncLoader loading={laoder} color="blue" />: <p>{result}</p> }
+
+      
     </div>
   );
 };
