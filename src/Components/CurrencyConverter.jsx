@@ -38,9 +38,10 @@ const CurrrencyConverter = () => {
     );
     const data = await res.json();
     console.log(data.rates[Tocurrency]);
-    setresult("converted amount :" + data.rates[Tocurrency] + "" + Tocurrency);
-    setloader(false)
-    console.log(result);
+    setresult('converted amount :' + data.rates[Tocurrency] + " " + Tocurrency);
+    setloader(false);
+    console.log(result)
+   
     
   };
 
@@ -53,7 +54,7 @@ const CurrrencyConverter = () => {
       <div className="select">
         <div>
           <p>From</p>
-          <select value={fromcurrency} onChange={fromcurrency}>
+          <select value={fromcurrency} onChange={FromCurrencies}>
             {currenies.map((val, index) => {
               console.log(val);
 
@@ -68,7 +69,7 @@ const CurrrencyConverter = () => {
 
         <div>
           <p>TO</p>
-          <select value={Tocurrencies} onChange={Tocurrencies}>
+          <select value={Tocurrency} onChange={Tocurrencies}>
             {currenies.map((val, index) => {
               console.log(val);
 
